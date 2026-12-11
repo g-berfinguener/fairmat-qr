@@ -2,27 +2,28 @@
 (function () {
   "use strict";
 
-  const DARK_BLUE = { id: "navy", name: "Dark blue", hex: "#4256A6" };
+  const SOFT_BLUE = { id: "soft-blue", name: "Soft blue", hex: "#4256A6" };
+  const DARK_BLUE = { id: "navy", name: "Dark blue", hex: "#192E86" };
   const BLUE = { id: "blue", name: "Blue", hex: "#2A4CDF" };
-  const PATTERN_COLORS = [DARK_BLUE, BLUE];
+  const PATTERN_COLORS = [SOFT_BLUE, BLUE];
   const ACCENTS = ["#273A81", "#4F82C3", "#BF8A2E", "#038D6A"];
   const COLORS = [
     BLUE,
+    DARK_BLUE,
     { id: "green", name: "OASIS", hex: "#008A67" },
     { id: "gold", name: "CAMELS", hex: "#BF8A36" },
     { id: "plugins", name: "PLUGINS", hex: "#4186E0" },
-    DARK_BLUE,
   ];
   const TEAM = (window.FAIRMAT_LOGOS || []).map((l, i) => ({ id: l.id || "team" + i, name: l.name, src: "logos/" + l.file, cornerColor: l.cornerColor || "blue" }));
 
   const $ = (id) => document.getElementById(id);
   const DEFAULT_LOGO = TEAM.find((t) => t.id === "nomad") || TEAM[0];
   const state = { link: "", logo: DEFAULT_LOGO ? DEFAULT_LOGO.id : "none", color: DEFAULT_LOGO ? DEFAULT_LOGO.cornerColor : "blue", local: null, dataUrls: {}, svg: "", ok: false };
-  state.patternColor = DARK_BLUE.id;
+  state.patternColor = SOFT_BLUE.id;
 
   // ---------- QR drawing: connected bubbles ----------
   const utf8 = (s) => unescape(encodeURIComponent(s));
-  function buildSvg(text, color, patternColor, logoUrl) {
+  function buildSvg(text, corner, patternColor, logoUrl) {
     let qr = qrcode(0, "H"); qr.addData(utf8(text || " ")); qr.make();
     if ((qr.getModuleCount() - 17) / 4 < 5) { qr = qrcode(5, "H"); qr.addData(utf8(text || " ")); qr.make(); }
     const n = qr.getModuleCount(), Q = 4, m = 10, size = (n + 2 * Q) * m, R = m / 2;
@@ -55,8 +56,8 @@
     }
     const finder = (r, c) => {
       const x = (c + Q) * m, y = (r + Q) * m;
-      return `<rect x="${x + m / 2}" y="${y + m / 2}" width="${6 * m}" height="${6 * m}" rx="${2.1 * m}" fill="none" stroke="${color}" stroke-width="${m}"/>` +
-        `<rect x="${x + 2 * m}" y="${y + 2 * m}" width="${3 * m}" height="${3 * m}" rx="${1.1 * m}" fill="${DARK_BLUE.hex}"/>`;
+      return `<rect x="${x + m / 2}" y="${y + m / 2}" width="${6 * m}" height="${6 * m}" rx="${2.1 * m}" fill="none" stroke="${corner.hex}" stroke-width="${m}"/>` +
+        `<rect x="${x + 2 * m}" y="${y + 2 * m}" width="${3 * m}" height="${3 * m}" rx="${1.1 * m}" fill="${corner === DARK_BLUE ? DARK_BLUE.hex : SOFT_BLUE.hex}"/>`;
     };
     let logo = "";
     if (logoUrl) {
@@ -107,9 +108,9 @@
   function setStatus(kind, text) { $("status").className = "status " + kind; $("statusText").textContent = text; }
   async function render() {
     const seq = ++seqN;
-    const color = COLORS.find((c) => c.id === state.color).hex;
+    const corner = COLORS.find((c) => c.id === state.color);
     const patternColor = PATTERN_COLORS.find((c) => c.id === state.patternColor).hex;
-    const { svg, n } = buildSvg(state.link, color, patternColor, currentLogoUrl());
+    const { svg, n } = buildSvg(state.link, corner, patternColor, currentLogoUrl());
     state.svg = svg; $("card").innerHTML = svg;
     $("meta").textContent = `${n} × ${n} modules`;
     setStatus("wait", "Checking that it scans…");
@@ -161,7 +162,9 @@
     box.textContent = "";
     colors.forEach((c) => {
       const b = document.createElement("button"); b.type = "button"; b.className = "sw"; b.setAttribute("aria-pressed", String(state[field] === c.id));
-      const i = document.createElement("i"); i.style.background = c.hex; const s = document.createElement("span"); s.textContent = c.name;
+      const i = document.createElement("i");
+      i.style.background = c.hex;
+      const s = document.createElement("span"); s.textContent = c.name;
       b.append(i, s); b.addEventListener("click", () => { state[field] = c.id; drawSwatchGroup(box, colors, field); render(); }); box.append(b);
     });
   }

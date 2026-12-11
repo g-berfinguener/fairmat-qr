@@ -67,7 +67,7 @@ button:focus-visible, .x:focus-visible { outline: 2px solid var(--accent); outli
 .addbox .field { display: grid; gap: 6px; }
 .addbox .field span { font-size: 14px; color: var(--muted); }
 
-/* corner colour: swatch buttons with the name underneath */
+/* corner color: swatch buttons with the name underneath */
 .swatches { display: flex; flex-wrap: wrap; gap: 18px; }
 .sw { display: grid; justify-items: center; gap: 6px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 600; }
 .sw i { width: 36px; height: 36px; border-radius: 50%; display: block; box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--line-strong); }

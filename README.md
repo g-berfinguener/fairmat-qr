@@ -5,9 +5,9 @@ Make QR codes in the FAIRmat house style for posters, slides and flyers.
 ## How to use it
 
 1. **Paste your link** into the Link field.
-   Or choose a **Quick access link** for NOMAD Central, the NOMAD or FAIRmat website, or Discord. Each shortcut also selects its logo and corner colour.
-2. **Pick a logo** for the centre: FAIRmat, another team logo, or No logo.
-3. **Check the corner colour:** selecting a logo chooses its colour automatically, including green for NOMAD OASIS, gold for NOMAD CAMELS, and light blue for NOMAD PLUGINS. DISCORD uses the standard blue. You can pick a different colour at any time.
+   Or choose a **Quick access link** for NOMAD Central, the NOMAD or FAIRmat website, or Discord. Each shortcut also selects its logo and corner color.
+2. **Pick a logo** for the center: FAIRmat, another team logo, or No logo.
+3. **Check the corner color:** selecting a logo chooses its color automatically, including green for NOMAD OASIS, gold for NOMAD CAMELS, and light blue for NOMAD PLUGINS. DISCORD uses the standard blue. You can pick a different color at any time.
 4. **Download** as PNG for slides and Google Slides, or SVG for print and design tools.
 
 The download buttons only work once the page says **Scans correctly**. Every code is checked by a scanner first, so a downloaded code always works.
@@ -35,4 +35,4 @@ The new logo appears on the page a minute or two later.
 
 ## Credits
 
-QR generation by [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT), scanning by [jsQR](https://github.com/cozmo/jsQR) (Apache 2.0), font Titillium Web (SIL Open Font Licence).
+QR generation by [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT), scanning by [jsQR](https://github.com/cozmo/jsQR) (Apache 2.0), font Titillium Web (SIL Open Font License).
